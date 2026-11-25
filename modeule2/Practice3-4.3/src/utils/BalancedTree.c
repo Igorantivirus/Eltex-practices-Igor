@@ -1,3 +1,4 @@
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -312,4 +313,45 @@ void bltForEach(const BalancedTree *const self, const BalancedTreeVisitFunction 
     if (!self || !visit)
         return;
     bltForEachNode(self->root, visit, userData);
+}
+static void indent(int h)
+{
+    for (int i = 0; i < h; i++)
+        printf("-");
+}
+
+void recuryPrint(const BalancedTreeNode *const node, PrintNext print, int h)
+{
+    if (!node)
+        return;
+
+    indent(h);
+    printf("[h=%d] ", h);
+    print(node->value);
+    printf("\n");
+
+    indent(h);
+    if (node->left)
+    {
+        printf("L-> ");
+        recuryPrint(node->left, print, h + 1);
+    }
+    else
+        printf("L-> (null)\n");
+
+    indent(h);
+    if (node->right)
+    {
+        printf("R-> ");
+        recuryPrint(node->right, print, h + 1);
+    }
+    else
+        printf("R-> (null)\n");
+}
+
+void bltForEachPrint(const BalancedTree *const self, PrintNext print, int h)
+{
+    if (!self || !print || !self->root)
+        return;
+    recuryPrint(self->root, print, h);
 }

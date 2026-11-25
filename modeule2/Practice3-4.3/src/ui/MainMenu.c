@@ -32,9 +32,6 @@ ConsoleOperation editContact(void *context)
         printf("Неверный индекс\n");
         return ConsoleOperationNone;
     }
-    // ИЗМЕНЕНО: было Contact *cnt = slGetAt(...) и правка прямо в контейнере.
-    // В дереве менять имя/фамилию «на месте» нельзя (сломается порядок), поэтому:
-    // копируем контакт к себе -> вынимаем из дерева без освобождения -> редактируем -> вставляем обратно.
     const Contact *const stored = bltGetAt(tb, pos - 1);
     if (!stored)
     {
@@ -74,10 +71,19 @@ ConsoleOperation delContact(void *context)
     return ConsoleOperationNone;
 }
 
+void printCnt(void* cnt)
+{
+    outPrintContact(cnt, "Контакт:");
+}
+
 // Вспомогательная работа приложения
 ConsoleOperation printContacts(void *context)
 {
     saveTeleboock(context, tb);
+    
+    bltForEachPrint(tb, printCnt, 0);
+
+    // btlForEachPrint(tb, printCnt, 0);
     for (size_t i = 0; i < tb->size; i++)
     {
         const Contact *cnt = bltGetAt(tb, i);

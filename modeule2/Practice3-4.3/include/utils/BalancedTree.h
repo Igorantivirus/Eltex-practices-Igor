@@ -53,4 +53,7 @@ const void *bltMax(const BalancedTree *const self);
 size_t      bltSize(const BalancedTree *const self);
 const void *bltGetAt(const BalancedTree *const self, const size_t index);
 
+typedef void (*PrintNext)(void* value);
+
 void bltForEach(const BalancedTree *const self, const BalancedTreeVisitFunction visit, void *const userData);
+void bltForEachPrint(const BalancedTree *const self, PrintNext print, int h);
