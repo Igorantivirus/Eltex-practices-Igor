@@ -107,7 +107,7 @@ static bool parseArgs(AppArgs *const args, int argc, char **argv)
     return false;
 }
 
-// ----- Роли ----- //
+//  Роли  //
 
 static int runBroker(const AppArgs *const args)
 {
